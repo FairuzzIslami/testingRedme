@@ -28,7 +28,7 @@ Versi berikut adalah batas versi yang ditentukan di manifest proyek, bukan klaim
 | Tailwind CSS | `^3.4.19` |
 | Vite | `^5.0` |
 | Chart.js | `^4.6.1` |
-| Database | SQLite menjadi koneksi default melalui konfigurasi aplikasi. Konfigurasi MySQL juga tersedia. |
+| Database | MySQL sebagai database utama. SQLite juga tersedia; konfigurasi aplikasi saat ini menggunakan SQLite sebagai fallback jika `DB_CONNECTION` tidak disetel. |
 
 ## Struktur Database
 
@@ -54,7 +54,8 @@ Laravel juga membuat tabel `migrations` untuk mencatat migrasi yang telah dijala
 - PHP **8.2 atau versi kompatibel dengan `^8.2`**.
 - Composer.
 - Node.js dan npm.
-- SQLite untuk konfigurasi bawaan, atau MySQL bila memilih koneksi tersebut.
+- MySQL sebagai database utama yang digunakan pada konfigurasi lokal.
+- SQLite dapat digunakan sebagai alternatif.
 - Git.
 
 ### Langkah instalasi
@@ -80,21 +81,15 @@ Laravel juga membuat tabel `migrations` untuk mencatat migrasi yang telah dijala
    php artisan key:generate
    ```
 
-   `.env.example` mengatur aplikasi untuk lingkungan lokal, locale Indonesia, sesi berbasis file, cache berbasis file, dan antrean sinkron. Variabel database MySQL tersedia sebagai contoh komentar. Jangan memasukkan kredensial database atau nilai rahasia ke README maupun repository.
+   `.env.example` mengatur aplikasi untuk lingkungan lokal, locale Indonesia, sesi berbasis file, cache berbasis file, dan antrean sinkron. Variabel koneksi MySQL tersedia sebagai contoh komentar; isi variabel tersebut di `.env` lokal untuk menggunakan MySQL sebagai database utama. Jangan memasukkan kredensial database atau nilai rahasia ke README maupun repository.
 
-   **SQLite (default):** konfigurasi koneksi aplikasi menggunakan SQLite jika `DB_CONNECTION` tidak diatur. Database diarahkan ke `database/database.sqlite`; buat file tersebut bila belum tersedia:
-
-   ```bash
-   touch database/database.sqlite
-   ```
-
-   **MySQL (opsional):** buat database, misalnya:
+   **MySQL (database utama):** buat database, misalnya:
 
    ```sql
    CREATE DATABASE waruma_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-   Kemudian atur koneksi pada `.env` dengan kredensial lokal Anda:
+   Atur koneksi pada `.env` lokal dengan kredensial MySQL Anda:
 
    ```dotenv
    DB_CONNECTION=mysql
@@ -103,6 +98,12 @@ Laravel juga membuat tabel `migrations` untuk mencatat migrasi yang telah dijala
    DB_DATABASE=waruma_db
    DB_USERNAME=root
    DB_PASSWORD=
+   ```
+
+   Jika `DB_CONNECTION` tidak disetel, konfigurasi aplikasi saat ini fallback ke SQLite. Untuk menggunakan SQLite, pastikan file `database/database.sqlite` tersedia:
+
+   ```bash
+   touch database/database.sqlite
    ```
 
 4. **Jalankan migrasi dan seeder**:
