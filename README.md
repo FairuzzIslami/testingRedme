@@ -1,4 +1,4 @@
-<p align="center"> <img src="" alt="WaruMa Logo" width="200"/> </p>
+<p align="center"> <img src="public/assets/images/WaruMaLogo.svg" alt="WaruMa Logo" width="200"/> </p>
 
 <h1 align="center">WaruMa</h1> <h3 align="center">Warung Mama — Sistem Kasir (POS) & Manajemen Inventaris</h3>
 
