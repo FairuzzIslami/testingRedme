@@ -45,8 +45,6 @@ Migrasi aplikasi membuat tabel berikut:
 | `detail_transaksi` | Rincian barang per transaksi, jumlah, snapshot harga beli dan harga jual, serta subtotal. |
 | `operasional` | Catatan biaya operasional beserta pengguna, keperluan, nominal, waktu, catatan, dan relasi restok opsional. |
 
-Laravel juga membuat tabel `migrations` untuk mencatat migrasi yang telah dijalankan.
-
 ## Instalasi dan Konfigurasi Lokal
 
 ### Prasyarat
@@ -136,7 +134,7 @@ Laravel juga membuat tabel `migrations` untuk mencatat migrasi yang telah dijala
    php artisan serve
    ```
 
-   Buka alamat lokal yang ditampilkan oleh `php artisan serve` di browser. Untuk membangun aset produksi, jalankan `npm run build`.
+   Buka alamat lokal yang ditampilkan oleh `php artisan serve` di browser. Untuk membangun aset produksi, jalankan `npm run dev`.
 
 ## Tim Pengembang
 
