@@ -1,8 +1,10 @@
-# 🏪 WaruMa — Sistem Kasir (POS) & Inventaris Warung
+<p align="center"> <img src="" alt="WaruMa Logo" width="200"/> </p>
 
-> **Warung Mama (WaruMa)** adalah aplikasi web *Point of Sale* (POS) dan manajemen inventaris yang dirancang untuk mendigitalisasi operasional warung—mulai dari transaksi kasir, pemantauan stok otomatis, pencatatan restok & kedaluwarsa, hingga laporan laba rugi siap ekspor.
+<h1 align="center">WaruMa</h1> <h3 align="center">Warung Mama — Sistem Kasir (POS) & Manajemen Inventaris</h3>
 
-[Tentang Proyek](#-tentang-proyek) • [Fitur Utama](#-fitur-utama) • [Tech Stack](#-tech-stack) • [Struktur Direktori](#-struktur-direktori) • [Instalasi Lokal](#-instalasi-lokal) • [Akses & Akun](#-akses--akun) • [Tim & Lisensi](#-tim-pengembang)
+<p align="center"> Aplikasi web <em>Point of Sale</em> (POS) dan manajemen inventaris yang dirancang untuk mendigitalisasi operasional warung—mulai dari transaksi kasir, pemantauan stok otomatis, pencatatan restok & kedaluwarsa, hingga laporan laba rugi siap ekspor. </p>
+
+<p align="center"> <a href="#-tentang-proyek">Tentang</a> • <a href="#-fitur-utama">Fitur</a> • <a href="#-tech-stack">Teknologi</a> • <a href="#-skema-database">Database</a> • <a href="#-struktur-direktori">Struktur</a> • <a href="#-instalasi-lokal">Instalasi</a> • <a href="#-akses--akun">Akses</a> </p>
 
 ---
 
