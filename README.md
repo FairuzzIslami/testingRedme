@@ -1,177 +1,186 @@
-<h1 align="center">WaruMa</h1> <h3 align="center">Warung Mama — Sistem Point of Sale (POS) & Manajemen Inventaris</h3>
+# 🏪 WaruMa — Sistem Kasir (POS) & Inventaris Warung
 
-<p align="center"> Aplikasi kasir (POS) dan manajemen inventaris berbasis web untuk membantu operasional warung dalam mengelola stok barang, mencatat transaksi penjualan, memantau laba rugi, serta menampilkan katalog publik. </p>
+> **Warung Mama (WaruMa)** adalah aplikasi web *Point of Sale* (POS) dan manajemen inventaris yang dirancang untuk mendigitalisasi operasional warung—mulai dari transaksi kasir, pemantauan stok otomatis, pencatatan restok & kedaluwarsa, hingga laporan laba rugi siap ekspor.
 
-<p align="center"> <a href="#-deskripsi-aplikasi">Deskripsi</a> • <a href="#-fitur-aplikasi">Fitur</a> • <a href="#-cara-setup-di-lokal">Instalasi</a> • <a href="#-cara-mengakses">Akses</a> • <a href="#-teknologi-yang-digunakan">Teknologi</a> • <a href="#-struktur-database">Database</a> </p>
-
----
-
-## 📖 Deskripsi Aplikasi
-
-**WaruMa (Warung Mama)** dirancang untuk menyederhanakan pencatatan harian warung secara digital. Aplikasi ini mengintegrasikan proses transaksi kasir dengan pembaruan stok otomatis, pencatatan restok, pelacakan barang kedaluwarsa, hingga laporan laba bersih yang siap diekspor.
-
-### 🎯 Tujuan
-
-* Mempercepat proses transaksi penjualan di kasir dan pencetakan struk.
-* Memantau ketersediaan stok barang secara real-time, termasuk peringatan stok minimum dan barang kedaluwarsa.
-* Menyajikan laporan keuangan (omzet, HPP, biaya operasional, dan laba bersih) secara akurat dan mudah dipahami.
-
-### 👥 Pengguna
-
-| Aktor | Deskripsi |
-| --- | --- |
-| **Admin / Kasir** | Mengelola transaksi penjualan, inventaris barang, restok, biaya operasional, laporan keuangan, serta pengaturan profil. |
-| **Pengunjung (Publik)** | Melihat, mencari, dan memfilter daftar barang yang tersedia melalui halaman katalog publik tanpa perlu login. |
+[Tentang Proyek](#-tentang-proyek) • [Fitur Utama](#-fitur-utama) • [Tech Stack](#-tech-stack) • [Struktur Direktori](#-struktur-direktori) • [Instalasi Lokal](#-instalasi-lokal) • [Akses & Akun](#-akses--akun) • [Tim & Lisensi](#-tim-pengembang)
 
 ---
 
-## ✨ Fitur Aplikasi
+## 📌 Tentang Proyek
 
-### 🛒 Admin & Kasir
+Pengelolaan warung secara manual sering terkendala pada pencatatan stok keluar-masuk, barang kedaluwarsa yang tidak terpantau, serta perhitungan margin keuntungan harian. **WaruMa** hadir sebagai solusi terpadu berbasis web dengan dua ruang lingkup akses:
 
-| Fitur | Deskripsi |
-| --- | --- |
-| **Dashboard** | Ringkasan penjualan harian, HPP, biaya operasional, laba bersih, margin, daftar stok kritis, transaksi terbaru, dan 3 produk terlaris. |
-| **Kasir / POS** | Pencarian dan filter barang per kategori, manajemen keranjang, kalkulasi total & kembalian, pemotongan stok otomatis, serta cetak struk. |
-| **Manajemen Inventaris** | Tambah, ubah, dan hapus barang lengkap dengan foto, harga beli/jual, stok minimum, serta tanggal kedaluwarsa. |
-| **Restok & Operasional** | Riwayat penambahan stok yang otomatis tercatat sebagai biaya operasional, ditambah pencatatan biaya operasional manual. |
-| **Kategori & Satuan** | Pengelolaan kategori bertingkat (kategori induk & subkategori) serta satuan barang sebagai referensi inventaris. |
-| **Penanganan Kedaluwarsa** | Otomatis meng-nol-kan stok barang yang melewati tanggal kedaluwarsa dan mencatat nilai modalnya ke biaya operasional. |
-| **Laporan & Ekspor Excel** | Laporan laba rugi dan grafik laba per kategori utama dengan filter periode, pencarian riwayat struk, serta unduh laporan format `.xlsx`. |
-| **Manajemen Profil** | Pengaturan username, unggah foto profil, dan pembaruan password akun. |
-
-### 🌐 Pengunjung (Publik)
-
-| Fitur | Deskripsi |
-| --- | --- |
-| **Katalog Publik** | Menampilkan daftar produk warung dengan fitur pencarian dan filter kategori secara langsung tanpa autentikasi. |
+* **Panel Admin / Kasir (Terautentikasi):** Pusat kendali operasional warung untuk memproses transaksi penjualan, mengelola stok barang, mencatat restok & biaya operasional, hingga mengunduh laporan keuangan.
+* **Etalase Katalog Publik (Tanpa Login):** Halaman terbuka bagi pelanggan atau pengunjung untuk melihat ketersediaan produk dan mencari barang berdasarkan kategori secara mandiri.
 
 ---
 
-## 🛠️ Cara Setup di Lokal
+## 🚀 Fitur Utama
 
-### Prasyarat
+### 1. Operasional Kasir & Penjualan
 
-* [PHP](https://www.php.net/) `^8.2`
-* [Composer](https://getcomposer.org/)
-* [Node.js](https://nodejs.org/) & npm
-* [MySQL](https://www.mysql.com/)
-* [Git](https://git-scm.com/)
+* **Kasir / POS Interaktif:** Pencarian cepat dan filter barang per kategori, pengelolaan keranjang belanja, kalkulasi otomatis total & uang kembalian, pemotongan stok *real-time*, serta tampilan struk siap cetak.
+* **Katalog Publik:** Akses daftar barang dan filter kategori bagi pengunjung tanpa perlu masuk ke sistem.
 
-### Instalasi
+### 2. Manajemen Stok & Inventaris
 
-```bash
-# 1. Clone repository
-git clone https://github.com/FairuzzIslami/waruma-app.git
+* **Data Master Barang:** Tambah, perbarui, dan hapus produk lengkap dengan foto, kode barang, harga beli/jual, batas stok minimum, serta tanggal kedaluwarsa.
+* **Kategori Bertingkat & Satuan:** Pengelompokan produk menggunakan struktur kategori induk-subkategori (`parent_id`) serta referensi satuan barang.
+* **Otomatisasi Restok:** Penambahan stok langsung tercatat ke riwayat restok sekaligus terakumulasi otomatis sebagai pengeluaran operasional.
+* **Deteksi Barang Kedaluwarsa:** Sistem otomatis meng-nol-kan stok produk yang melewati tanggal kedaluwarsa saat inventaris atau laporan diproses, lalu mencatat nilai modalnya ke biaya operasional.
 
-# 2. Masuk ke folder project
-cd waruma-app
+### 3. Keuangan, Laporan & Akun
 
-# 3. Install dependency PHP & JavaScript
-composer install
-npm install
+* **Dashboard Ringkasan:** Pemantauan omzet hari ini, HPP, biaya operasional, laba bersih, persentase margin, peringatan stok kritis, transaksi terbaru, serta 3 produk terlaris.
+* **Laporan Laba Rugi & Grafik:** Analisis keuangan berdasarkan rentang waktu (hari ini, minggu ini, bulan ini, semua data, atau tanggal kustom), visualisasi grafik laba per kategori utama, dan pencarian riwayat struk.
+* **Ekspor Laporan Excel:** Unduh rincian transaksi sesuai periode terpilih dalam format `.xlsx`.
+* **Pengaturan Profil:** Pembaruan username, foto profil, dan kata sandi pengguna.
 
-# (Opsional) Jika menginstal package tambahan secara manual:
-# composer require maatwebsite/excel
-# npm install chart.js
+---
 
-# 4. Salin file konfigurasi environment
-cp .env.example .env
+## ⚙️ Tech Stack
 
-# 5. Generate application key
-php artisan key:generate
+Aplikasi ini dibangun menggunakan ekosistem full-stack Laravel dengan komponen antarmuka reaktif:
 
-# 6. Buat database MySQL (contoh: waruma_db) dan sesuaikan file .env:
-#    DB_CONNECTION=mysql
-#    DB_HOST=127.0.0.1
-#    DB_PORT=3306
-#    DB_DATABASE=waruma_db
-#    DB_USERNAME=root
-#    DB_PASSWORD=
+| Lapisan | Teknologi | Versi Manifest | Peran dalam Sistem |
+| :--- | :--- | :---: | :--- |
+| **Backend** | PHP & Laravel | `^8.2` / `^11.0` | Logika bisnis, autentikasi, routing, dan manajemen data |
+| **Frontend Reaktif** | Livewire | `^4.4` | Interaktivitas halaman kasir, filter katalog, dan modal tanpa reload |
+| **Styling & Build** | Tailwind CSS & Vite | `^3.4.19` / `^5.0` | Antarmuka responsif dan bundling aset statis |
+| **Database** | MySQL | \- | Penyimpanan data relasional utama |
+| **Library Pendukung** | `maatwebsite/excel` | `^3.1` | Ekspor data rincian transaksi ke file `.xlsx` |
+| **Library Pendukung** | `chart.js` | `^4.6.1` | Visualisasi grafik laba per kategori pada halaman laporan |
 
-# 7. Jalankan migrasi dan seeder data awal
-php artisan migrate --seed
+---
 
-# 8. Buat symbolic link untuk storage foto barang & profil
-php artisan storage:link
+## 🗄️ Skema Database
 
-# 9. Jalankan Vite untuk compile aset frontend (terminal terpisah)
-npm run dev
+Seluruh struktur tabel dikelola melalui migrasi Laravel:
 
-# 10. Jalankan server Laravel (terminal terpisah)
-php artisan serve
+* **`users`** — Menyimpan data akun pengelola/kasir (`username`, `password`, foto profil).
+* **`kategori` & `satuan`** — Data referensi satuan barang dan kategori hierarkis (`parent_id`).
+* **`barang`** — Master data produk, harga beli/jual, stok aktif, batas minimum, dan tanggal kedaluwarsa.
+* **`restok`** — Log penambahan stok barang beserta harga beli satuan dan total biaya restok.
+* **`transaksi` & `detail_transaksi`** — Header transaksi penjualan dan rincian item terjual beserta *snapshot* harga saat transaksi terjadi.
+* **`operasional`** — Catatan biaya pengeluaran toko (manual maupun otomatis dari restok dan barang kedaluwarsa).
+
+---
+
+## 📂 Struktur Direktori
+
+```text
+waruma-app/
+├── app/
+│   ├── Exports/              # Kelas ekspor laporan ke Excel
+│   ├── Livewire/
+│   │   ├── Admin/            # Komponen halaman & logika panel admin/kasir
+│   │   └── Auth/             # Komponen autentikasi pengguna
+│   ├── Models/               # Model Eloquent & relasi database
+│   └── Services/             # Logika bisnis khusus (penanganan kedaluwarsa)
+├── database/
+│   ├── migrations/           # Skema tabel database
+│   └── seeders/              # Data awal & akun bawaan
+├── public/
+│   └── assets/               # Gambar barang, ikon SVG lokal, & aset publik
+├── resources/
+│   ├── css/                  # Konfigurasi styling Tailwind CSS
+│   ├── js/                   # Skrip utama & visualisasi grafik Chart.js
+│   └── views/
+│       ├── components/       # Komponen Blade reusable (modal, alert, dll.)
+│       ├── errors/           # Halaman penanganan error (404)
+│       ├── home/             # Tampilan beranda & katalog publik
+│       ├── layouts/          # Kerangka layout utama (app & guest)
+│       ├── livewire/         # Tampilan antarmuka komponen Livewire
+│       └── partials/         # Elemen navigasi (navbar, sidebar, footer)
+├── routes/
+│   └── web.php               # Definisi rute halaman publik & admin
+└── vite.config.js            # Konfigurasi build tool Vite
 ```
 
-> 💡 **Tips:** Jalankan `npm run dev` dan `php artisan serve` di dua terminal terpisah agar perubahan tampilan dan server berjalan bersamaan.
+---
+
+## 💻 Instalasi Lokal
+
+### Kebutuhan Sistem
+
+Pastikan perangkat Anda telah terpasang **PHP `^8.2`**, **Composer**, **Node.js & npm**, **MySQL**, serta **Git**.
+
+### Langkah Setup
+
+1. **Unduh repositori dan masuk ke direktori proyek:**
+
+   ```bash
+   git clone https://github.com/FairuzzIslami/waruma-app.git
+   cd waruma-app
+   ```
+
+2. **Instal dependensi PHP dan JavaScript:**
+
+   ```bash
+   composer install
+   npm install
+   ```
+
+   *(Catatan: Jika melakukan instalasi paket tambahan secara manual, gunakan `composer require maatwebsite/excel` dan `npm install chart.js`)*
+
+3. **Konfigurasi file environment (`.env`):**
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Buat database MySQL baru (misalnya `waruma_db`), lalu sesuaikan konfigurasi berikut di dalam file `.env`:
+
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=waruma_db
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Migrasi database, seeder, dan tautan storage:**
+
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+
+5. **Jalankan server pengembangan (gunakan 2 terminal terpisah):**
+
+   ```bash
+   # Terminal 1 — Build aset frontend
+   npm run dev
+   
+   # Terminal 2 — Jalankan server Laravel
+   php artisan serve
+   ```
 
 ---
 
-## 🔑 Cara Mengakses
+## 🔐 Akses & Akun
 
-Buka browser dan akses aplikasi melalui alamat lokal berikut:
+Setelah server berjalan, buka browser dan akses **`http://127.0.0.1:8000`**. Gunakan akun bawaan hasil seeder berikut untuk masuk ke halaman admin/kasir:
 
-```
-http://127.0.0.1:8000
-```
+* **Username:** `ani`
+* **Password:** `admin123`
 
-### Akun Seeder
-
-Setelah menjalankan `php artisan migrate --seed`, gunakan kredensial bawaan berikut untuk masuk ke halaman admin/kasir:
-
-| Aktor | Username | Password |
-| --- | --- | --- |
-| Admin / Kasir | `ani` | `admin123` |
-
-> ⚠️ **Catatan:** Kredensial di atas hanya ditujukan untuk pengembangan lokal. Segera ubah password setelah login dan jangan gunakan kredensial bawaan di lingkungan produksi.
+> *Catatan: Kredensial di atas hanya diperuntukkan bagi pengujian lokal. Segera ubah kata sandi setelah login pertama kali.*
 
 ---
 
-## 🧰 Teknologi yang Digunakan
+## 👥 Tim Pengembang
 
-### Backend & Database
-
-| Teknologi | Versi | Keterangan |
-| --- | --- | --- |
-| PHP | `^8.2` | Bahasa pemrograman utama |
-| Laravel Framework | `^11.0` | Framework aplikasi web |
-| Livewire | `^4.4` | Komponen antarmuka reaktif full-stack |
-| MySQL | \- | Database relasional utama |
-
-### Frontend
-
-| Teknologi | Versi | Keterangan |
-| --- | --- | --- |
-| Tailwind CSS | `^3.4.19` | Utility-first CSS framework |
-| Vite | `^5.0` | Build tool aset frontend |
-
-### Package Tambahan
-
-| Package | Versi | Keterangan |
-| --- | --- | --- |
-| `maatwebsite/excel` | `^3.1` | Ekspor laporan transaksi ke format Excel (`.xlsx`) |
-| `chart.js` | `^4.6.1` | Visualisasi grafik laba per kategori pada halaman laporan |
+* **Fairuz Aqila Islami** — *Backend Developer & Database Architecture*
+* **Muhammad Hanif Irsyad** — *Project Manager, Architecture Coordinator & Use Case Designer*
+* **Taufiq Agustian** — *System Requirements Analyst & Frontend Developer*
+* **Asyfa Rainy** — *Business Analyst & Requirements Identification*
+* **Rizky** — *Backend Support & Initial Layout Designer*
 
 ---
 
-## 🗄️ Struktur Database
+## 📜 Lisensi
 
-| Tabel | Fungsi |
-| --- | --- |
-| `users` | Akun pengguna aplikasi (`username`, `password`, foto profil opsional, dan timestamp). |
-| `kategori` | Kategori barang yang mendukung hierarki induk-subkategori melalui `parent_id`. |
-| `satuan` | Data referensi nama satuan barang. |
-| `barang` | Data master barang, foto, kode, kategori, satuan, harga beli/jual, stok, batas minimum, dan tanggal kedaluwarsa. |
-| `restok` | Riwayat penambahan stok beserta jumlah, harga beli satuan, total biaya, dan catatan. |
-| `transaksi` | Data utama transaksi penjualan, kasir, total belanja, nominal bayar, kembalian, dan waktu transaksi. |
-| `detail_transaksi` | Rincian item per transaksi beserta jumlah, snapshot harga beli/jual, dan subtotal. |
-| `operasional` | Catatan pengeluaran operasional toko, nominal, waktu, catatan, dan relasi otomatis dari restok/kedaluwarsa. |
-
----
-
-## 👨‍💻 Tim Pengembang
-
-* **Fairuz Aqila Islami** — Backend Developer & Database Architecture
-* **Muhammad Hanif Irsyad** — Project Manager, Architecture Coordinator & Use Case Designer
-* **Taufiq Agustian** — System Requirements Analyst & Frontend Developer
-* **Asyfa Rainy** — Business Analyst & Requirements Identification
-* **Rizky** — Backend Support & Initial Layout Designer
+Proyek ini dikembangkan untuk keperluan **edukasi dan Project Based Learning (PBL)**.
